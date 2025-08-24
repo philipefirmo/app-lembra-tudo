@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acompanhamento Familiar - Lembra-Tudo</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="phone-frame">
+        <div class="phone-screen">
+            <!-- Status Bar -->
+            <div class="status-bar">
+                <div class="status-left">
+                    <span class="time">14:30</span>
+                </div>
+                <div class="status-right">
+                    <i class="fas fa-signal"></i>
+                    <i class="fas fa-wifi"></i>
+                    <i class="fas fa-battery-three-quarters"></i>
+                </div>
+            </div>
+            
+            <div class="app-container family-container">
+            <!-- Header -->
+            <div class="family-header">
+                <button class="back-btn" onclick="goBack()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h1><i class="fas fa-users"></i> Família</h1>
+                <button class="add-member-btn" onclick="showAddMemberModal()">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+
+            <!-- Membros da Família -->
+            <div class="family-members">
+                <h2>Membros Conectados</h2>
+                <div id="membersList" class="members-list">
+                    <!-- Membros serão carregados aqui -->
+                </div>
+            </div>
+
+            <!-- Atividades Recentes -->
+            <div class="recent-activities">
+                <h2>Atividades Recentes</h2>
+                <div id="activitiesList" class="activities-list">
+                    <!-- Atividades serão carregadas aqui -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Modal Detalhes do Membro -->
+        <div id="memberDetailModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Detalhes do Membro</h3>
+                    <button class="close-btn" onclick="hideMemberDetailModal()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="member-info-summary">
+                        <h4 id="memberDetailName">Nome do Membro</h4>
+                        <p><strong>Email:</strong> <span id="memberDetailEmail">email@exemplo.com</span></p>
+                        <p><strong>Função:</strong> <span id="memberDetailRole">Membro</span></p>
+                        <p><strong>Status:</strong> <span id="memberDetailStatus">Online</span></p>
+                        <p><strong>Última Atividade:</strong> <span id="memberDetailLastActivity">Agora</span></p>
+                        <p><strong>Membro desde:</strong> <span id="memberDetailJoinedDate">01/01/2024</span></p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-primary" onclick="hideMemberDetailModal()">Fechar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Adicionar Membro -->
+        <div id="addMemberModal" class="modal hidden">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Adicionar Membro da Família</h3>
+                        <button class="close-btn" onclick="hideAddMemberModal()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="input-group">
+                            <label for="memberEmail">Email do membro:</label>
+                            <input type="email" id="memberEmail" placeholder="exemplo@email.com">
+                        </div>
+                        <div class="input-group">
+                            <label for="memberName">Nome:</label>
+                            <input type="text" id="memberName" placeholder="Nome do membro">
+                        </div>
+                        <div class="input-group">
+                            <label for="memberRole">Tipo de acesso:</label>
+                            <select id="memberRole">
+                                <option value="viewer">Visualizador (apenas ver)</option>
+                                <option value="editor">Editor (pode adicionar/editar)</option>
+                                <option value="admin">Administrador (controle total)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn-secondary" onclick="hideAddMemberModal()">Cancelar</button>
+                        <button class="btn-primary" onclick="addFamilyMember()">Enviar Convite</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Detalhes da Atividade -->
+            <div id="activityModal" class="modal hidden">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Detalhes da Atividade</h3>
+                        <button class="close-btn" onclick="hideActivityModal()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="modal-body" id="activityDetails">
+                        <!-- Detalhes da atividade serão carregados aqui -->
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn-primary" onclick="hideActivityModal()">Fechar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Detalhes do Membro -->
+            <div id="memberDetailsModal" class="modal hidden">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Detalhes do Membro</h3>
+                        <button class="close-btn" onclick="hideMemberDetailsModal()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="modal-body" id="memberDetailsContent">
+                        <!-- Detalhes do membro serão carregados aqui -->
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn-primary" onclick="hideMemberDetailsModal()">Fechar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Editar Função -->
+            <div id="editRoleModal" class="modal hidden">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Alterar Função</h3>
+                        <button class="close-btn" onclick="hideEditRoleModal()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="member-info-summary">
+                            <h4 id="editRoleMemberName">Nome do Membro</h4>
+                            <p><strong>Função atual:</strong> <span id="editRoleCurrentRole">Função</span></p>
+                        </div>
+                        <div class="input-group">
+                            <label for="newRoleSelect">Nova função:</label>
+                            <select id="newRoleSelect">
+                                <option value="viewer">Visualizador (apenas ver)</option>
+                                <option value="editor">Editor (pode adicionar/editar)</option>
+                                <option value="admin">Administrador (controle total)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn-secondary" onclick="hideEditRoleModal()">Cancelar</button>
+                        <button class="btn-primary" onclick="confirmRoleEdit()">Alterar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Confirmar Remoção -->
+            <div id="confirmRemoveModal" class="modal hidden">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Remover Membro</h3>
+                        <button class="close-btn" onclick="hideConfirmRemoveModal()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="warning-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <p id="removeConfirmText">Tem certeza que deseja remover este membro da família?</p>
+                        <div class="member-info-summary">
+                            <h4 id="removeMemberName">Nome do Membro</h4>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn-secondary" onclick="hideConfirmRemoveModal()">Cancelar</button>
+                        <button class="btn-danger" onclick="confirmRemoveMember()">Remover</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Sucesso -->
+            <div id="successModal" class="modal hidden">
+                <div class="modal-content success-modal">
+                    <div class="modal-body">
+                        <div class="success-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h3 id="successTitle">Sucesso!</h3>
+                        <p id="successMessage">Operação realizada com sucesso.</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn-primary" onclick="hideSuccessModal()">OK</button>
+                    </div>
+                </div>
+            </div>
+
+        <!-- Navegação Inferior -->
+        <div class="navigation-buttons">
+            <button class="nav-btn" onclick="goToHome()">
+                <i class="fas fa-home"></i>
+                <span>Início</span>
+            </button>
+            <button class="nav-btn" onclick="goToReminders()">
+                <i class="fas fa-bell"></i>
+                <span>Lembretes</span>
+            </button>
+            <button class="nav-btn active">
+                <i class="fas fa-users"></i>
+                <span>Família</span>
+            </button>
+            <button class="nav-btn" onclick="showSettings()">
+                <i class="fas fa-cog"></i>
+                <span>Config</span>
+            </button>
+        </div>
+        </div>
+    </div>
+
+    <script src="family.js"></script>
+</body>
+</html>

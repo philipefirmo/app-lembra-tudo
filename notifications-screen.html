@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notificações - Smartphone</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="phone-frame">
+        <div class="phone-screen">
+            <div class="home-screen">
+                <!-- Status Bar -->
+                <div class="status-bar">
+                    <div class="status-left">
+                        <span class="time">8:15</span>
+                    </div>
+                    <div class="status-right">
+                        <i class="fas fa-signal"></i>
+                        <i class="fas fa-wifi"></i>
+                        <i class="fas fa-battery-three-quarters"></i>
+                    </div>
+                </div>
+
+                <!-- Notification Banner - Lembrete Perdido -->
+                <div class="notification-banner urgent">
+                    <div class="banner-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="banner-content">
+                        <div class="banner-app">Lembra Tudo - URGENTE</div>
+                        <div class="banner-text">Maria Rosa não tomou o remédio de pressão (há 15 min)</div>
+                        <div class="banner-time">Agendado para 8:00</div>
+                    </div>
+                    <div class="banner-actions">
+                        <i class="fas fa-check"></i>
+                        <i class="fas fa-times"></i>
+                    </div>
+                </div>
+
+                <!-- Home Screen Wallpaper -->
+                <div class="home-wallpaper">
+                    <!-- App Grid -->
+                    <div class="app-grid">
+                        <div class="app-row">
+                            <div class="app-icon active">
+                                <div class="app-icon-bg">
+                                    <i class="fas fa-bell"></i>
+                                </div>
+                                <span class="app-name">Lembra Tudo</span>
+                                <div class="app-badge urgent-badge">!</div>
+                            </div>
+                            <div class="app-icon">
+                                <div class="app-icon-bg">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <span class="app-name">Telefone</span>
+                            </div>
+                            <div class="app-icon">
+                                <div class="app-icon-bg">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <span class="app-name">Email</span>
+                            </div>
+                            <div class="app-icon">
+                                <div class="app-icon-bg">
+                                    <i class="fas fa-camera"></i>
+                                </div>
+                                <span class="app-name">Câmera</span>
+                            </div>
+                        </div>
+
+                        <div class="app-row">
+                            <div class="app-icon">
+                                <div class="app-icon-bg">
+                                    <i class="fas fa-calendar"></i>
+                                </div>
+                                <span class="app-name">Calendário</span>
+                            </div>
+                            <div class="app-icon">
+                                <div class="app-icon-bg">
+                                    <i class="fas fa-map"></i>
+                                </div>
+                                <span class="app-name">Mapas</span>
+                            </div>
+                            <div class="app-icon">
+                                <div class="app-icon-bg">
+                                    <i class="fas fa-music"></i>
+                                </div>
+                                <span class="app-name">Música</span>
+                            </div>
+                            <div class="app-icon">
+                                <div class="app-icon-bg">
+                                    <i class="fas fa-cog"></i>
+                                </div>
+                                <span class="app-name">Configurações</span>
+                            </div>
+                        </div>
+
+                        <div class="app-row">
+                            <div class="app-icon">
+                                <div class="app-icon-bg">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </div>
+                                <span class="app-name">Loja</span>
+                            </div>
+                            <div class="app-icon">
+                                <div class="app-icon-bg">
+                                    <i class="fas fa-gamepad"></i>
+                                </div>
+                                <span class="app-name">Jogos</span>
+                            </div>
+                            <div class="app-icon">
+                                <div class="app-icon-bg">
+                                    <i class="fas fa-book"></i>
+                                </div>
+                                <span class="app-name">Livros</span>
+                            </div>
+                            <div class="app-icon">
+                                <div class="app-icon-bg">
+                                    <i class="fas fa-cloud"></i>
+                                </div>
+                                <span class="app-name">Nuvem</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dock -->
+                <div class="dock">
+                    <div class="dock-app">
+                        <div class="app-icon-bg">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                    </div>
+                    <div class="dock-app">
+                        <div class="app-icon-bg">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                    </div>
+                    <div class="dock-app">
+                        <div class="app-icon-bg">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="dock-app">
+                        <div class="app-icon-bg">
+                            <i class="fas fa-image"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation-buttons">
+        <a href="home-screen.html" class="nav-btn">
+            <i class="fas fa-home"></i>
+            <span>Tela Inicial</span>
+        </a>
+        <a href="index.html" class="nav-btn">
+            <i class="fas fa-bell"></i>
+            <span>App Principal</span>
+        </a>
+    </div>
+
+    <script src="interactions.js"></script>
+</body>
+</html>

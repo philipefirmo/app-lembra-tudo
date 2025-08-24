@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selecionar Pessoa - Lembra Tudo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="phone-frame">
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <span class="time">14:30</span>
+            <div class="status-icons">
+                <span class="signal">📶</span>
+                <span class="wifi">📶</span>
+                <span class="battery">🔋</span>
+            </div>
+        </div>
+
+        <div class="app-container">
+            <!-- App Header -->
+            <div class="app-header">
+                <button class="back-btn" onclick="goBack()">←</button>
+                <h2>Para quem é o lembrete?</h2>
+            </div>
+
+            <!-- Main Content -->
+            <div class="select-member-content">
+            <div class="instruction-text">
+                <p>Selecione a pessoa para quem você quer criar o lembrete:</p>
+            </div>
+
+            <div class="family-members-grid" id="familyMembersGrid">
+                <!-- Cards dos membros serão inseridos aqui via JavaScript -->
+            </div>
+
+            <div class="quick-actions">
+                <button class="btn-secondary" onclick="addForEveryone()">
+                    👥 Adicionar para todos
+                </button>
+            </div>
+        </div>
+        </div>
+
+    <script src="select-member.js"></script>
+</body>
+</html>

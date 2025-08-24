@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Lembra Tudo</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="phone-frame">
+        <div class="phone-screen">
+            <!-- Status Bar -->
+            <div class="status-bar">
+                <div class="status-left">
+                    <span class="time">14:30</span>
+                </div>
+                <div class="status-right">
+                    <i class="fas fa-signal"></i>
+                    <i class="fas fa-wifi"></i>
+                    <i class="fas fa-battery-three-quarters"></i>
+                </div>
+            </div>
+            
+            <div class="login-container">
+                <!-- Logo e Título -->
+                <div class="login-header">
+                    <div class="app-logo">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h1>LEMBRA-TUDO</h1>
+                    <p class="login-subtitle">Seu assistente pessoal por voz</p>
+                </div>
+
+                <!-- Botões de Login Social -->
+                <div class="social-login">
+                    <button class="login-btn google-btn" onclick="loginWithGoogle()">
+                        <div class="btn-content">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIyLjU2IDEyLjI1QzIyLjU2IDExLjQ3IDIyLjQ5IDEwLjcyIDIyLjM2IDEwSDEyVjE0LjI2SDE3LjkyQzE3LjY2IDE1LjYgMTYuOTIgMTYuNzQgMTUuODQgMTcuNVYyMC4yNkgxOS4zNkMyMS4wOSAxOC43IDIyLjU2IDE1LjcgMjIuNTYgMTIuMjVaIiBmaWxsPSIjNDA5MUZGIi8+CjxwYXRoIGQ9Ik0xMiAyM0M5LjI0IDIzIDYuODggMjEuOTIgNS4yNyAyMC4yNkw4Ljc3IDE3LjVDOS44MSAxOC4yNSAxMS4xNSAxOC43NSAxMiAxOC43NUMxNC4yNSAxOC43NSAxNi4xNiAxNy41IDE2Ljk2IDE1Ljc1SDE5LjM2VjIwLjI2QzE3LjY5IDIxLjkyIDE1LjA5IDIzIDEyIDIzWiIgZmlsbD0iIzM0QTg1MyIvPgo8cGF0aCBkPSJNNS4yNyAyMC4yNkMzLjY2IDE4LjYyIDIuNzUgMTYuNDMgMi43NSAxNEMyLjc1IDExLjU3IDMuNjYgOS4zOCA1LjI3IDcuNzRMOC43NyAxMC41QzkuODEgOS43NSAxMS4xNSA5LjI1IDEyIDkuMjVDMTQuMjUgOS4yNSAxNi4xNiAxMC41IDE2Ljk2IDEyLjI1SDE5LjM2VjcuNzRDMTcuNjkgNi4wOCAxNS4wOSA1IDEyIDVDOS4yNCA1IDYuODggNi4wOCA1LjI3IDcuNzRaIiBmaWxsPSIjRkJCQzA0Ii8+CjxwYXRoIGQ9Ik0xMiA5LjI1QzEzLjM1IDkuMjUgMTQuNTQgOS43MyAxNS40NiAxMC42Nkw4Ljc3IDEwLjVDOS44MSA5Ljc1IDExLjE1IDkuMjUgMTIgOS4yNVoiIGZpbGw9IiNFQTQzMzUiLz4KPC9zdmc+" alt="Google" class="social-icon">
+                            <span>Entrar com Google</span>
+                        </div>
+                    </button>
+
+                    <button class="login-btn apple-btn" onclick="loginWithApple()">
+                        <div class="btn-content">
+                            <i class="fab fa-apple social-icon"></i>
+                            <span>Entrar com Apple</span>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Opção de Login como Convidado -->
+                <div class="guest-login">
+                    <div class="divider">
+                        <span>ou</span>
+                    </div>
+                    <button class="login-btn guest-btn" onclick="loginAsGuest()">
+                        <div class="btn-content">
+                            <i class="fas fa-user-circle social-icon"></i>
+                            <span>Continuar como Convidado</span>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Informações sobre Acompanhamento -->
+                <div class="family-info">
+                    <div class="info-card">
+                        <i class="fas fa-users"></i>
+                        <div class="info-text">
+                            <h3>Acompanhamento Familiar</h3>
+                            <p>Permita que familiares acompanhem seus lembretes e ajudem a adicionar novos</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Termos e Privacidade -->
+                <div class="terms">
+                    <p>Ao continuar, você concorda com nossos <a href="#">Termos de Uso</a> e <a href="#">Política de Privacidade</a></p>
+                </div>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>

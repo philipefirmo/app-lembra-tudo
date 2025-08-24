@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adicionar Lembrete - Lembra Tudo</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="phone-frame">
+        <div class="phone-screen">
+            <!-- Status Bar -->
+            <div class="status-bar">
+                <div class="status-left">
+                    <span class="time">14:30</span>
+                </div>
+                <div class="status-right">
+                    <i class="fas fa-signal"></i>
+                    <i class="fas fa-wifi"></i>
+                    <i class="fas fa-battery-three-quarters"></i>
+                </div>
+            </div>
+            
+            <div class="app-container">
+                <!-- Header -->
+                <header class="app-header">
+                    <button class="back-btn" onclick="goBack()">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <h2>Adicionar Lembrete</h2>
+                    <div class="header-spacer"></div>
+                </header>
+
+                <!-- Main Content -->
+                <main class="main-content add-reminder-content">
+                    <!-- Informações do Familiar -->
+                    <div class="family-member-info">
+                        <div class="member-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="member-details">
+                            <h3 id="memberName">Maria Silva</h3>
+                            <p id="memberRole">Filha</p>
+                        </div>
+                    </div>
+
+                    <!-- Formulário de Lembrete -->
+                    <form id="addReminderForm" class="reminder-form">
+                        <div class="form-section">
+                            <h3><i class="fas fa-edit"></i> Adicionar Lembrete</h3>
+                            
+                            <div class="form-group">
+                                <label for="reminderText">Descrição:</label>
+                                <input type="text" id="reminderText" placeholder="Ex: Tomar remédio" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="reminderDate">Data:</label>
+                                <input type="date" id="reminderDate" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="reminderTime">Hora:</label>
+                                <input type="time" id="reminderTime">
+                                <div class="all-day-option">
+                                    <label>
+                                        <input type="checkbox" id="allDayCheckbox"> Todo o dia
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="reminderRecurrent">Recorrente:</label>
+                                <select id="reminderRecurrent">
+                                    <option value="none">Não</option>
+                                    <option value="daily">Diariamente</option>
+                                    <option value="weekly">Semanalmente</option>
+                                    <option value="monthly">Mensalmente</option>
+                                </select>
+                            </div>
+
+                            <div id="weekDaysGroup" class="form-group" style="display: none;">
+                                <label>Dias da semana:</label>
+                                <div class="week-days">
+                                    <label><input type="checkbox" value="0"> Dom</label>
+                                    <label><input type="checkbox" value="1"> Seg</label>
+                                    <label><input type="checkbox" value="2"> Ter</label>
+                                    <label><input type="checkbox" value="3"> Qua</label>
+                                    <label><input type="checkbox" value="4"> Qui</label>
+                                    <label><input type="checkbox" value="5"> Sex</label>
+                                    <label><input type="checkbox" value="6"> Sáb</label>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                        <!-- Botões de Ação -->
+                        <div class="form-actions">
+                            <button type="button" class="btn-cancel" onclick="goBack()">
+                                <i class="fas fa-times"></i> Cancelar
+                            </button>
+                            <button type="submit" class="btn-confirm">
+                                <i class="fas fa-plus"></i> Adicionar Lembrete
+                            </button>
+                        </div>
+                    </form>
+                </main>
+            </div>
+
+            <!-- Modal de Sucesso -->
+            <div id="successModal" class="modal hidden">
+                <div class="modal-content success-modal">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>Lembrete Adicionado!</h3>
+                    <p>O lembrete foi criado com sucesso e será enviado para <span id="targetMemberName">João Silva</span>.</p>
+                    <div class="modal-buttons">
+                        <button class="btn-confirm" onclick="addAnotherReminder()">
+                            <i class="fas fa-plus"></i> Adicionar Outro
+                        </button>
+                        <button class="btn-secondary" onclick="goToMainApp()">
+                            <i class="fas fa-home"></i> Ir para o App
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation-buttons">
+        <a href="index.html" class="nav-btn">
+            <i class="fas fa-bell"></i>
+            <span>App Principal</span>
+        </a>
+        <a href="family.html" class="nav-btn">
+            <i class="fas fa-users"></i>
+            <span>Família</span>
+        </a>
+        <a href="home-screen.html" class="nav-btn">
+            <i class="fas fa-mobile-alt"></i>
+            <span>Tela Inicial</span>
+        </a>
+    </div>
+
+    <script src="add-reminder.js"></script>
+</body>
+</html>
